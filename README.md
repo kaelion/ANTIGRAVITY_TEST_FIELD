@@ -4,7 +4,7 @@
 
 > **「知止而後有定，定而後能靜；心塵落盡，方見本明。」**
 >
-> 一首以《大學》哲思為靈感的台語抒情民謠（68 BPM，全長 04:52），由溫潤毛氈鋼琴、大提琴獨奏、室內弦樂與男女聲對唱交織而成。本專案從音訊能量對拍分析、10 幕風格統一手繪水彩繪本分鏡生成，到次像素平滑運鏡、柔光微塵粒子與思源宋體動態歌詞合成，完整收錄從企劃到 1080p 成品的所有素材與可重現程式碼。
+> 一首以《大學》哲思為靈感的台語抒情民謠（68 BPM，原曲 04:52，含 2027 新年煙火祝福壓軸全長 **05:02**），由溫潤毛氈鋼琴、大提琴獨奏、室內弦樂與男女聲對唱交織而成。本專案從音訊能量對拍分析、11 幕風格統一手繪水彩繪本分鏡生成，到次像素平滑運鏡、柔光微塵粒子、思源宋體動態歌詞，以及壓軸**「2027 新年新氣象・祝各位前賢 聖凡如意」**光暈流線煙火綻放，完整收錄所有素材與可重現程式碼。
 
 ---
 
@@ -12,10 +12,10 @@
 
 | 版本 | 規格 | 位置 |
 | :--- | :--- | :--- |
-| **1080p 完整動態歌詞 MV** | 1920×1080 @ 24fps、H.264（83.9 MB，支援線上預覽與下載）、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
+| **1080p 完整動態歌詞 MV（含 2027 新年煙火壓軸）** | 1920×1080 @ 24fps、05:02、H.264（< 90 MB，支援線上預覽與下載）、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
 | **同步字幕檔（SRT）** | UTF-8 繁體中文／台語典雅用字，共 33 句對拍時間軸（可直接上傳 YouTube CC） | [`方寸之間自有光明.srt`](./方寸之間自有光明.srt) |
 | **原始音檔** | 立體聲 48 kHz MP3（04:52.39） | [`方寸之間自有光明(2).mp3`](./方寸之間自有光明(2).mp3) |
-| **合成腳本與分鏡設定** | 執行 `python3 render_mv.py` 可直接輸出 CRF 17（~284 MB）高碼率母帶 | [`render_mv.py`](./render_mv.py) / [`storyboard.json`](mv_assets/storyboard.json) |
+| **合成腳本與分鏡設定** | 執行 `python3 render_mv.py` 可直接輸出 CRF 17（~295 MB）高碼率母帶 | [`render_mv.py`](./render_mv.py) / [`storyboard.json`](mv_assets/storyboard.json) |
 
 ---
 
@@ -33,9 +33,13 @@
 | :---: | :---: |
 | ![終章高潮](mv_assets/previews/preview_05_climax.jpg) | ![片尾落款](mv_assets/previews/preview_06_ending.jpg) |
 
+| 2027 新年祝福・煙火升空綻放（04:54） | 2027 新年祝福・流線花火壓軸（04:55） |
+| :---: | :---: |
+| ![2027 新年煙火壓軸 1](mv_assets/previews/preview_07_newyear_fireworks.jpg) | ![2027 新年煙火壓軸 2](mv_assets/previews/preview_08_newyear_peak.jpg) |
+
 ---
 
-## 10 幕水彩繪本分鏡表（Storyboard）
+## 11 幕水彩繪本分鏡表（Storyboard）
 
 所有分鏡圖均以相同「溫潤手繪水彩 × 宣紙質感 × 細膩棕褐墨線」視覺基準生成，並透過 2.2 秒緩動交叉淡入淡出與次像素 Ken Burns 運鏡銜接：
 
@@ -50,7 +54,8 @@
 | **07** | `02:51 – 03:34` | Pre-Chorus 2 + Chorus 2 | [`07_moon_starlight_lake.jpg`](mv_assets/scenes/07_moon_starlight_lake.jpg) | 雲開見明月、如鏡湖面與木棧道倒映滿天星辰；柔光粒子轉為銀金星塵 |
 | **08** | `03:34 – 03:51` | Bridge | [`08_golden_clouds_ridge.jpg`](mv_assets/scenes/08_golden_clouds_ridge.jpg) | 登高遠眺雲海下漸隱的萬家燈火，上方層雲綻放金橘曙光；由下往上仰升 |
 | **09** | `03:51 – 04:20` | Final Chorus | [`09_thousand_sails_sunrise.jpg`](mv_assets/scenes/09_thousand_sails_sunrise.jpg) | 千帆過盡的壯闊金色海灣與破雲朝霞光束；宏大推進呼應管弦高潮 |
-| **10** | `04:20 – 04:52` | Outro | [`10_luminous_return.jpg`](mv_assets/scenes/10_luminous_return.jpg) | 首尾呼應回到澄澈明亮的木窗與靜止茶杯；緩慢拉遠並淡出片尾落款 |
+| **10** | `04:20 – 04:47` | Outro | [`10_luminous_return.jpg`](mv_assets/scenes/10_luminous_return.jpg) | 首尾呼應回到澄澈明亮的木窗與靜止茶杯；浮現歌曲片尾落款 |
+| **11** | `04:47 – 05:02` | 2027 新年祝福彩蛋 | [`11_new_year_sky.jpg`](mv_assets/scenes/11_new_year_sky.jpg) | 台灣暮色山海星空與漁港燈火；13 波光暈流線煙火升空綻放並映照海面，伴隨「**2027 新年新氣象・祝各位前賢 聖凡如意**」祝福字卡與立體聲柔和遠景煙火尾聲 |
 
 ---
 
@@ -60,13 +65,13 @@
 ANTIGRAVITY_TEST_FIELD/
 ├── README.md                          # 本專案完整說明文件
 ├── 方寸之間自有光明(2).mp3              # 原始歌曲音檔（48 kHz 立體聲）
-├── 方寸之間自有光明_MV_1080p.mp4        # 完整 1080p 動態歌詞 MV（GitHub 內嵌版）
+├── 方寸之間自有光明_MV_1080p.mp4        # 完整 1080p 動態歌詞 MV（含 2027 新年煙火壓軸）
 ├── 方寸之間自有光明.srt                 # 完整對拍 SRT 字幕檔（可上傳 YouTube CC）
-├── render_mv.py                       # 1080p 多核心平行合成腳本
+├── render_mv.py                       # 1080p 多核心平行合成腳本（含煙火物理與尾聲混音）
 └── mv_assets/
-    ├── storyboard.json                # 結構化分鏡、運鏡參數與 33 句歌詞時間軸設定
-    ├── scenes/                        # 10 張手繪水彩分鏡原畫（01_dawn_window.jpg ~ 10_luminous_return.jpg）
-    └── previews/                      # 6 張 MV 實際渲染關鍵幀截圖（preview_01 ~ preview_06）
+    ├── storyboard.json                # 結構化 11 幕分鏡、運鏡、33 句歌詞與 13 波煙火設定
+    ├── scenes/                        # 11 張手繪水彩分鏡原畫（01_dawn_window.jpg ~ 11_new_year_sky.jpg）
+    └── previews/                      # 8 張 MV 實際渲染關鍵幀截圖（preview_01 ~ preview_08）
 ```
 
 ---
@@ -74,8 +79,9 @@ ANTIGRAVITY_TEST_FIELD/
 ## 技術亮點與重現方式
 
 ### 視覺與合成設計
-- **次像素平滑運鏡**：將 10 張分鏡原畫預先超採樣至 `2304×1296`，再以 `PIL.Image.Transform.AFFINE` 浮點座標計算每格裁切，徹底消除傳統整數裁切產生的微抖動。
-- **音訊響度連動粒子**：解析原曲 16 kHz RMS 能量曲線，驅動 52 顆柔光微塵粒子隨鋼琴、大提琴與管弦高潮自然明暗呼吸，並在月湖段落自動過渡為銀金星塵色調。
+- **次像素平滑運鏡**：將 11 張分鏡原畫預先超採樣至 `2304×1296`，再以 `PIL.Image.Transform.AFFINE` 浮點座標計算每格裁切，徹底消除傳統整數裁切產生的微抖動。
+- **音訊響度連動粒子**：解析原曲 16 kHz RMS 能量曲線，驅動 52 顆柔光微塵粒子隨鋼琴、大提琴與管弦高潮自然明暗呼吸，並在月湖與夜空段落自動過渡為銀金星塵色調。
+- **物理流線花火與立體聲尾聲**：以空氣阻力與重力軌跡繪製 13 波雙環菊花／垂柳煙火，疊加高斯柔光泛白、雲層閃光、平靜海面倒影，並依煙火左右方位合成輕柔遠景煙火聲響與大調共鳴餘韻。
 - **正體思源宋體排版**：精準指定 `NotoSerifCJK-Regular.ttc` / `NotoSerifCJK-Bold.ttc` 的 `index=3`（`Noto Serif CJK TC`），搭配零邊界徑向光暈與底部電影感微暗漸層，兼顧亮暗場景的清晰閱讀性。
 
 ### 本機重新渲染（含微調歌詞或時間軸）

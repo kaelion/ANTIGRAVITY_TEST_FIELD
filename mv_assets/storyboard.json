@@ -1,9 +1,13 @@
 {
   "title": "方寸之間 自有光明",
   "subtitle": "知止而後有定 · 定而後能靜",
+  "new_year_blessing": [
+    "2027 新年新氣象",
+    "祝各位前賢　聖凡如意"
+  ],
   "resolution": "1920x1080",
   "fps": 24,
-  "duration_sec": 292.4,
+  "duration_sec": 302.5,
   "crossfade_sec": 2.2,
   "scenes": [
     {
@@ -185,6 +189,24 @@
         0.0
       ],
       "night_tint": 0.0
+    },
+    {
+      "index": 11,
+      "start_sec": 287.5,
+      "image": "mv_assets/scenes/11_new_year_sky.jpg",
+      "zoom": [
+        1.07,
+        1.0
+      ],
+      "pan_x": [
+        0.05,
+        -0.05
+      ],
+      "pan_y": [
+        -0.05,
+        0.0
+      ],
+      "night_tint": 1.0
     }
   ],
   "lyrics": [
@@ -385,6 +407,216 @@
       "end_sec": 275.4,
       "text": "方寸之間　自有光明",
       "style": "outro"
+    }
+  ],
+  "fireworks": [
+    {
+      "burst_sec": 288.2,
+      "x": 350,
+      "y": 245,
+      "scale": 1.05,
+      "primary_rgb": [
+        255,
+        222,
+        128
+      ],
+      "secondary_rgb": [
+        255,
+        248,
+        222
+      ]
+    },
+    {
+      "burst_sec": 289.1,
+      "x": 1560,
+      "y": 230,
+      "scale": 1.1,
+      "primary_rgb": [
+        255,
+        174,
+        146
+      ],
+      "secondary_rgb": [
+        255,
+        232,
+        186
+      ]
+    },
+    {
+      "burst_sec": 290.2,
+      "x": 580,
+      "y": 165,
+      "scale": 0.95,
+      "primary_rgb": [
+        248,
+        236,
+        206
+      ],
+      "secondary_rgb": [
+        255,
+        210,
+        120
+      ]
+    },
+    {
+      "burst_sec": 291.0,
+      "x": 1340,
+      "y": 175,
+      "scale": 1.0,
+      "primary_rgb": [
+        255,
+        200,
+        112
+      ],
+      "secondary_rgb": [
+        255,
+        244,
+        210
+      ]
+    },
+    {
+      "burst_sec": 291.9,
+      "x": 245,
+      "y": 360,
+      "scale": 0.9,
+      "primary_rgb": [
+        192,
+        236,
+        224
+      ],
+      "secondary_rgb": [
+        255,
+        236,
+        176
+      ]
+    },
+    {
+      "burst_sec": 292.7,
+      "x": 1665,
+      "y": 355,
+      "scale": 0.95,
+      "primary_rgb": [
+        255,
+        150,
+        128
+      ],
+      "secondary_rgb": [
+        255,
+        228,
+        152
+      ]
+    },
+    {
+      "burst_sec": 293.6,
+      "x": 960,
+      "y": 155,
+      "scale": 1.22,
+      "primary_rgb": [
+        255,
+        226,
+        132
+      ],
+      "secondary_rgb": [
+        255,
+        250,
+        232
+      ]
+    },
+    {
+      "burst_sec": 294.4,
+      "x": 430,
+      "y": 260,
+      "scale": 1.12,
+      "primary_rgb": [
+        255,
+        168,
+        142
+      ],
+      "secondary_rgb": [
+        255,
+        236,
+        194
+      ]
+    },
+    {
+      "burst_sec": 295.1,
+      "x": 1500,
+      "y": 255,
+      "scale": 1.15,
+      "primary_rgb": [
+        255,
+        216,
+        124
+      ],
+      "secondary_rgb": [
+        255,
+        246,
+        214
+      ]
+    },
+    {
+      "burst_sec": 296.0,
+      "x": 700,
+      "y": 170,
+      "scale": 0.92,
+      "primary_rgb": [
+        255,
+        206,
+        136
+      ],
+      "secondary_rgb": [
+        255,
+        246,
+        226
+      ]
+    },
+    {
+      "burst_sec": 296.7,
+      "x": 1240,
+      "y": 168,
+      "scale": 0.96,
+      "primary_rgb": [
+        206,
+        236,
+        248
+      ],
+      "secondary_rgb": [
+        255,
+        236,
+        180
+      ]
+    },
+    {
+      "burst_sec": 297.5,
+      "x": 310,
+      "y": 290,
+      "scale": 1.02,
+      "primary_rgb": [
+        255,
+        220,
+        128
+      ],
+      "secondary_rgb": [
+        255,
+        180,
+        148
+      ]
+    },
+    {
+      "burst_sec": 298.1,
+      "x": 1600,
+      "y": 285,
+      "scale": 1.04,
+      "primary_rgb": [
+        255,
+        228,
+        140
+      ],
+      "secondary_rgb": [
+        255,
+        250,
+        230
+      ]
     }
   ]
 }
