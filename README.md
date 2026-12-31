@@ -12,10 +12,10 @@
 
 | 版本 | 規格 | 位置 |
 | :--- | :--- | :--- |
-| **1080p 正式播放版（GitHub 內嵌）** | 1920×1080 @ 24fps、H.264、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
-| **1080p 高碼率母帶版（284 MB，適合 YouTube 上傳）** | 1920×1080 @ 24fps、H.264 CRF 17（~8.15 Mbps）、AAC 256kbps | [前往 GitHub Release `v1.0.0` 下載](https://github.com/kaelion/ANTIGRAVITY_TEST_FIELD/releases/tag/v1.0.0) |
-| **同步字幕檔（SRT）** | UTF-8 繁體中文／台語典雅用字，共 33 句對拍時間軸 | [`方寸之間自有光明.srt`](./方寸之間自有光明.srt) |
+| **1080p 完整動態歌詞 MV** | 1920×1080 @ 24fps、H.264（83.9 MB，支援線上預覽與下載）、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
+| **同步字幕檔（SRT）** | UTF-8 繁體中文／台語典雅用字，共 33 句對拍時間軸（可直接上傳 YouTube CC） | [`方寸之間自有光明.srt`](./方寸之間自有光明.srt) |
 | **原始音檔** | 立體聲 48 kHz MP3（04:52.39） | [`方寸之間自有光明(2).mp3`](./方寸之間自有光明(2).mp3) |
+| **合成腳本與分鏡設定** | 執行 `python3 render_mv.py` 可直接輸出 CRF 17（~284 MB）高碼率母帶 | [`render_mv.py`](./render_mv.py) / [`storyboard.json`](mv_assets/storyboard.json) |
 
 ---
 
