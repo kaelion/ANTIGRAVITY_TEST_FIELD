@@ -1,0 +1,390 @@
+{
+  "title": "方寸之間 自有光明",
+  "subtitle": "知止而後有定 · 定而後能靜",
+  "resolution": "1920x1080",
+  "fps": 24,
+  "duration_sec": 292.4,
+  "crossfade_sec": 2.2,
+  "scenes": [
+    {
+      "index": 1,
+      "start_sec": 0.0,
+      "image": "mv_assets/scenes/01_dawn_window.jpg",
+      "zoom": [
+        1.0,
+        1.09
+      ],
+      "pan_x": [
+        -0.15,
+        0.15
+      ],
+      "pan_y": [
+        0.0,
+        -0.1
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 2,
+      "start_sec": 28.5,
+      "image": "mv_assets/scenes/02_morning_tea.jpg",
+      "zoom": [
+        1.02,
+        1.11
+      ],
+      "pan_x": [
+        -0.25,
+        0.15
+      ],
+      "pan_y": [
+        0.15,
+        -0.05
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 3,
+      "start_sec": 56.8,
+      "image": "mv_assets/scenes/03_dusty_mirror.jpg",
+      "zoom": [
+        1.1,
+        1.01
+      ],
+      "pan_x": [
+        -0.25,
+        0.2
+      ],
+      "pan_y": [
+        -0.05,
+        0.05
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 4,
+      "start_sec": 85.0,
+      "image": "mv_assets/scenes/04_falling_leaves.jpg",
+      "zoom": [
+        1.08,
+        1.01
+      ],
+      "pan_x": [
+        -0.2,
+        0.2
+      ],
+      "pan_y": [
+        -0.25,
+        0.15
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 5,
+      "start_sec": 99.4,
+      "image": "mv_assets/scenes/05_courtyard_light.jpg",
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "pan_x": [
+        0.15,
+        -0.1
+      ],
+      "pan_y": [
+        -0.1,
+        0.15
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 6,
+      "start_sec": 141.8,
+      "image": "mv_assets/scenes/06_open_book_rain.jpg",
+      "zoom": [
+        1.09,
+        1.02
+      ],
+      "pan_x": [
+        -0.35,
+        0.25
+      ],
+      "pan_y": [
+        0.15,
+        -0.05
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 7,
+      "start_sec": 171.0,
+      "image": "mv_assets/scenes/07_moon_starlight_lake.jpg",
+      "zoom": [
+        1.11,
+        1.01
+      ],
+      "pan_x": [
+        0.2,
+        -0.1
+      ],
+      "pan_y": [
+        -0.25,
+        0.15
+      ],
+      "night_tint": 1.0
+    },
+    {
+      "index": 8,
+      "start_sec": 214.0,
+      "image": "mv_assets/scenes/08_golden_clouds_ridge.jpg",
+      "zoom": [
+        1.02,
+        1.12
+      ],
+      "pan_x": [
+        -0.1,
+        0.1
+      ],
+      "pan_y": [
+        0.3,
+        -0.25
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 9,
+      "start_sec": 231.8,
+      "image": "mv_assets/scenes/09_thousand_sails_sunrise.jpg",
+      "zoom": [
+        1.0,
+        1.11
+      ],
+      "pan_x": [
+        -0.2,
+        0.2
+      ],
+      "pan_y": [
+        0.1,
+        -0.15
+      ],
+      "night_tint": 0.0
+    },
+    {
+      "index": 10,
+      "start_sec": 260.2,
+      "image": "mv_assets/scenes/10_luminous_return.jpg",
+      "zoom": [
+        1.09,
+        1.0
+      ],
+      "pan_x": [
+        0.15,
+        0.0
+      ],
+      "pan_y": [
+        -0.05,
+        0.0
+      ],
+      "night_tint": 0.0
+    }
+  ],
+  "lyrics": [
+    {
+      "start_sec": 29.2,
+      "end_sec": 35.7,
+      "text": "窗仔邊的微光　照入猶未冷的提心茶",
+      "style": "verse"
+    },
+    {
+      "start_sec": 36.0,
+      "end_sec": 42.6,
+      "text": "昨暝紛擾的聲響　猶原佇心頭輕輕搖",
+      "style": "verse"
+    },
+    {
+      "start_sec": 42.9,
+      "end_sec": 49.4,
+      "text": "咱人總是一直追　追尋遠方的答案",
+      "style": "verse"
+    },
+    {
+      "start_sec": 49.8,
+      "end_sec": 56.6,
+      "text": "煞毋識停落腳步　聽看覓靈魂聲音",
+      "style": "verse"
+    },
+    {
+      "start_sec": 57.4,
+      "end_sec": 63.8,
+      "text": "鏡面覆了一層灰　遮住原本的清澈",
+      "style": "verse"
+    },
+    {
+      "start_sec": 64.2,
+      "end_sec": 70.8,
+      "text": "佇得失之間徘徊　心也綴咧起皺褶",
+      "style": "verse"
+    },
+    {
+      "start_sec": 71.2,
+      "end_sec": 77.8,
+      "text": "無急欲辯解啥物　也免向誰來證明",
+      "style": "verse"
+    },
+    {
+      "start_sec": 78.1,
+      "end_sec": 85.0,
+      "text": "干焦佇一喘一息之間　將喧嘩慢慢放輕",
+      "style": "verse"
+    },
+    {
+      "start_sec": 85.6,
+      "end_sec": 92.4,
+      "text": "風吹過樹尾　落葉歸根毋識驚惶",
+      "style": "verse"
+    },
+    {
+      "start_sec": 92.7,
+      "end_sec": 99.6,
+      "text": "世間萬物　攏有家己的方向",
+      "style": "verse"
+    },
+    {
+      "start_sec": 99.8,
+      "end_sec": 106.8,
+      "text": "知止而後有定　定而後能靜",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 107.1,
+      "end_sec": 113.8,
+      "text": "佇方寸之間　守住起初的清明",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 114.2,
+      "end_sec": 120.8,
+      "text": "拭去昨暝的心塵　無染世事的喧騰",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 121.0,
+      "end_sec": 127.8,
+      "text": "原來彼道光　一直攏佇心肝底深處等",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 142.4,
+      "end_sec": 149.2,
+      "text": "桌頂掀開的書頁　寫著古老的箴言",
+      "style": "verse"
+    },
+    {
+      "start_sec": 149.6,
+      "end_sec": 156.2,
+      "text": "格去多餘的執念　才看見真實的世界",
+      "style": "verse"
+    },
+    {
+      "start_sec": 156.6,
+      "end_sec": 163.5,
+      "text": "代誌有終始的次序　心有安頓的疆界",
+      "style": "verse"
+    },
+    {
+      "start_sec": 163.9,
+      "end_sec": 171.1,
+      "text": "當內在不再搖動　風雨也變做和諧",
+      "style": "verse"
+    },
+    {
+      "start_sec": 171.6,
+      "end_sec": 178.4,
+      "text": "雲散見月明　水靜才會當映照星辰",
+      "style": "verse"
+    },
+    {
+      "start_sec": 178.8,
+      "end_sec": 185.5,
+      "text": "一步一念　攏是修行",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 185.8,
+      "end_sec": 192.8,
+      "text": "知止而後有定　定而後能靜",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 193.1,
+      "end_sec": 199.8,
+      "text": "佇方寸之間　守住起初的清明",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 200.1,
+      "end_sec": 206.8,
+      "text": "拭去昨暝的心塵　無染世事的喧騰",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 207.1,
+      "end_sec": 214.2,
+      "text": "原來彼道光　一直攏佇心肝底深處等",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 214.6,
+      "end_sec": 218.2,
+      "text": "無為外物所役　無為浮名所困",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 218.3,
+      "end_sec": 224.0,
+      "text": "將繁華還予世界　將寧靜留予家己",
+      "style": "chorus"
+    },
+    {
+      "start_sec": 224.2,
+      "end_sec": 232.1,
+      "text": "明德本自具足　何必向外苦苦追尋",
+      "style": "climax"
+    },
+    {
+      "start_sec": 232.4,
+      "end_sec": 239.2,
+      "text": "知止而後有定　定而後能靜",
+      "style": "climax"
+    },
+    {
+      "start_sec": 239.5,
+      "end_sec": 246.2,
+      "text": "佇方寸之間　照見本自具足的明德",
+      "style": "climax"
+    },
+    {
+      "start_sec": 246.5,
+      "end_sec": 253.2,
+      "text": "看盡千帆過盡　猶原保有赤子純真",
+      "style": "climax"
+    },
+    {
+      "start_sec": 253.5,
+      "end_sec": 260.0,
+      "text": "這一份篤定　陪咱走過歲月每一程",
+      "style": "climax"
+    },
+    {
+      "start_sec": 260.8,
+      "end_sec": 265.2,
+      "text": "心塵落盡　方見本明",
+      "style": "outro"
+    },
+    {
+      "start_sec": 265.4,
+      "end_sec": 275.4,
+      "text": "方寸之間　自有光明",
+      "style": "outro"
+    }
+  ]
+}

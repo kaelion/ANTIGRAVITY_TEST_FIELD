@@ -1,0 +1,6 @@
+# Temporary render artifacts & oversized local master (>100 MB GitHub git limit; hosted on GitHub Releases)
+mv_assets/_render_tmp/
+*_Master.mp4
+__pycache__/
+*.pyc
+.DS_Store
