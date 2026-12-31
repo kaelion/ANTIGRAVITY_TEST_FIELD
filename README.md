@@ -12,7 +12,8 @@
 
 | 版本 | 規格 | 位置 |
 | :--- | :--- | :--- |
-| **1080p 完整動態歌詞 MV（含 2027 新年煙火壓軸）** | 1920×1080 @ 24fps、05:02、H.264（< 90 MB，支援線上預覽與下載）、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
+| **1080p 完整動態歌詞 MV（含 2027 新年煙火壓軸）** | 1920×1080 @ 24fps、05:02、H.264（83.4 MB，支援線上預覽與下載）、AAC 256kbps / 48kHz | [`方寸之間自有光明_MV_1080p.mp4`](./方寸之間自有光明_MV_1080p.mp4) |
+| **YouTube 專屬封面縮圖（2027 煙火版）** | 1920×1080 JPEG（607 KB，符合 YouTube 2 MB 縮圖上限） | [`mv_assets/youtube_thumbnail_2027.jpg`](mv_assets/youtube_thumbnail_2027.jpg) |
 | **同步字幕檔（SRT）** | UTF-8 繁體中文／台語典雅用字，共 33 句對拍時間軸（可直接上傳 YouTube CC） | [`方寸之間自有光明.srt`](./方寸之間自有光明.srt) |
 | **原始音檔** | 立體聲 48 kHz MP3（04:52.39） | [`方寸之間自有光明(2).mp3`](./方寸之間自有光明(2).mp3) |
 | **合成腳本與分鏡設定** | 執行 `python3 render_mv.py` 可直接輸出 CRF 17（~295 MB）高碼率母帶 | [`render_mv.py`](./render_mv.py) / [`storyboard.json`](mv_assets/storyboard.json) |
