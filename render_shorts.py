@@ -36,8 +36,8 @@ FONT_TC_INDEX = 3  # Noto Serif CJK TC
 W, H = 1080, 1920
 SRC_W, SRC_H = 1296, 2304  # 1.2x supersampled 9:16
 FPS = 24
-AUDIO_OFFSET = 245.80  # 04:05.8 in original MP3
-DURATION = 40.00
+AUDIO_OFFSET = 245.80  # 04:05.8 in original MP3 (natural cello ends at 292.39s = 46.59s!)
+DURATION = 46.50
 TOTAL_FRAMES = int(round(DURATION * FPS))
 XFADE_SEC = 2.0
 
@@ -56,7 +56,7 @@ LYRICS = [
     (19.6, 28.4, "方寸之間",     "自有光明",         "outro"),
 ]
 
-# 14 Vertical Fireworks framing upper & side sky around the centered 2027 blessing
+# 16 Vertical Fireworks framing the 2027 blessing & gentle lingering sparks into the 11:30 Premiere teaser
 # (t_burst, bx, by, scale, primary_rgb, secondary_rgb)
 FIREWORKS_SPEC = [
     (28.9, 250, 420, 0.98, (255, 224, 128), (255, 250, 226)),  # Imperial Gold (left)
@@ -71,8 +71,10 @@ FIREWORKS_SPEC = [
     (35.6, 855, 465, 1.00, (255, 218, 126), (255, 248, 220)),  # Amber Gold (right)
     (36.3, 410, 255, 0.94, (206, 236, 248), (255, 236, 180)),  # Moonlit Pearl-Gold (top-left)
     (36.9, 680, 270, 0.96, (255, 206, 136), (255, 246, 226)),  # Warm Apricot (top-right)
-    (37.5, 270, 370, 0.95, (255, 224, 132), (255, 182, 148)),  # Finale Left Gold-Coral
-    (38.0, 810, 355, 0.98, (255, 230, 142), (255, 252, 232)),  # Finale Right Golden Willow
+    (37.5, 270, 370, 0.95, (255, 224, 132), (255, 182, 148)),  # Left Gold-Coral
+    (38.0, 810, 355, 0.98, (255, 230, 142), (255, 252, 232)),  # Right Golden Willow
+    (40.2, 215, 260, 0.85, (255, 224, 136), (255, 248, 224)),  # Soft Teaser Spark (top-left)
+    (41.8, 865, 250, 0.88, (255, 188, 148), (255, 242, 206)),  # Soft Teaser Spark (top-right)
 ]
 
 
@@ -118,42 +120,42 @@ def overlay_plate(frame: np.ndarray, rgb: np.ndarray, alpha: np.ndarray,
 
 
 def make_top_header() -> tuple[np.ndarray, np.ndarray]:
-    """Subtle top festive song badge cleanly positioned below mobile top status bar."""
-    cw, ch = W, 240
+    """Top festive song badge (+20% enlarged) cleanly positioned below mobile top status bar."""
+    cw, ch = W, 280
     yy = np.linspace(-1.0, 1.0, ch, dtype=np.float32)[:, None]
     xx = np.linspace(-1.0, 1.0, cw, dtype=np.float32)[None, :]
-    r = np.sqrt((xx / 0.72) ** 2 + (yy / 0.85) ** 2)
+    r = np.sqrt((xx / 0.78) ** 2 + (yy / 0.85) ** 2)
     ha = np.clip(1.0 - r, 0.0, 1.0)
-    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.4 * 0.34
+    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.4 * 0.36
     arr = np.zeros((ch, cw, 4), dtype=np.uint8)
     arr[:, :, :3] = (20, 16, 12)
     arr[:, :, 3] = np.round(ha * 255.0).astype(np.uint8)
     canvas = Image.fromarray(arr, mode="RGBA")
 
-    f1 = ImageFont.truetype(FONT_BOLD, 30, index=FONT_TC_INDEX)
-    f2 = ImageFont.truetype(FONT_BOLD, 42, index=FONT_TC_INDEX)
+    f1 = ImageFont.truetype(FONT_BOLD, 36, index=FONT_TC_INDEX)
+    f2 = ImageFont.truetype(FONT_BOLD, 50, index=FONT_TC_INDEX)
     t1 = "2027 新年賀歲"
     t2 = "方寸之間　自有光明"
 
     sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     ds = ImageDraw.Draw(sh)
-    draw_spaced_text(ds, t1, f1, cw // 2, 74, (14, 10, 8, 210), tracking=8)
-    draw_spaced_text(ds, t2, f2, cw // 2, 144, (14, 10, 8, 225), tracking=8)
+    draw_spaced_text(ds, t1, f1, cw // 2, 82, (14, 10, 8, 215), tracking=7)
+    draw_spaced_text(ds, t2, f2, cw // 2, 166, (14, 10, 8, 230), tracking=6)
     sh = sh.filter(ImageFilter.GaussianBlur(radius=6))
     canvas = Image.alpha_composite(canvas, sh)
 
     rule = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dr = ImageDraw.Draw(rule)
-    rh = 135
+    rh = 165
     for dx in range(-rh, rh + 1):
-        a = int(200 * ((1.0 - abs(dx) / rh) ** 1.4))
-        dr.line([(cw // 2 + dx, 105), (cw // 2 + dx, 106)], fill=(250, 226, 168, a))
+        a = int(205 * ((1.0 - abs(dx) / rh) ** 1.4))
+        dr.line([(cw // 2 + dx, 120), (cw // 2 + dx, 121)], fill=(250, 226, 168, a))
     canvas = Image.alpha_composite(canvas, rule)
 
     fg = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     df = ImageDraw.Draw(fg)
-    draw_spaced_text(df, t1, f1, cw // 2, 72, (252, 234, 186, 245), tracking=8)
-    draw_spaced_text(df, t2, f2, cw // 2, 142, (255, 251, 242, 255), tracking=8)
+    draw_spaced_text(df, t1, f1, cw // 2, 80, (252, 234, 186, 248), tracking=7)
+    draw_spaced_text(df, t2, f2, cw // 2, 164, (255, 251, 242, 255), tracking=6)
     canvas = Image.alpha_composite(canvas, fg)
 
     out = np.array(canvas, dtype=np.uint8)
@@ -161,41 +163,41 @@ def make_top_header() -> tuple[np.ndarray, np.ndarray]:
 
 
 def make_vertical_lyric_plate(line1: str, line2: str, style: str) -> tuple[np.ndarray, np.ndarray]:
-    """Pre-render a poetic 2-line centered lyric card safely above Shorts UI bottom zone."""
-    cw, ch = W, 320
+    """Pre-render a poetic 2-line centered lyric card (+20% enlarged) safely above Shorts UI bottom zone."""
+    cw, ch = W, 370
     yy = np.linspace(-1.0, 1.0, ch, dtype=np.float32)[:, None]
     xx = np.linspace(-1.0, 1.0, cw, dtype=np.float32)[None, :]
-    r = np.sqrt((xx / 0.85) ** 2 + (yy / 0.82) ** 2)
+    r = np.sqrt((xx / 0.88) ** 2 + (yy / 0.84) ** 2)
     ha = np.clip(1.0 - r, 0.0, 1.0)
-    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.4 * 0.42
+    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.4 * 0.44
     arr = np.zeros((ch, cw, 4), dtype=np.uint8)
     arr[:, :, :3] = (18, 14, 10)
     arr[:, :, 3] = np.round(ha * 255.0).astype(np.uint8)
     canvas = Image.fromarray(arr, mode="RGBA")
 
-    size = 56 if style == "climax" else 54
+    size = 68 if style == "climax" else 65
     font = ImageFont.truetype(FONT_BOLD, size, index=FONT_TC_INDEX)
     fill = (255, 250, 236, 255) if style == "climax" else (255, 252, 244, 255)
-    glow = (255, 212, 126, 110)
+    glow = (255, 212, 126, 115)
 
     sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     ds = ImageDraw.Draw(sh)
-    draw_spaced_text(ds, line1, font, cw // 2, 118, (12, 9, 6, 235), tracking=6)
-    draw_spaced_text(ds, line2, font, cw // 2, 206, (12, 9, 6, 235), tracking=6)
+    draw_spaced_text(ds, line1, font, cw // 2, 134, (12, 9, 6, 238), tracking=5)
+    draw_spaced_text(ds, line2, font, cw // 2, 238, (12, 9, 6, 238), tracking=5)
     sh = sh.filter(ImageFilter.GaussianBlur(radius=9))
     canvas = Image.alpha_composite(canvas, sh)
 
     gl = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dg = ImageDraw.Draw(gl)
-    draw_spaced_text(dg, line1, font, cw // 2, 115, glow, tracking=6)
-    draw_spaced_text(dg, line2, font, cw // 2, 203, glow, tracking=6)
+    draw_spaced_text(dg, line1, font, cw // 2, 131, glow, tracking=5)
+    draw_spaced_text(dg, line2, font, cw // 2, 235, glow, tracking=5)
     gl = gl.filter(ImageFilter.GaussianBlur(radius=8))
     canvas = Image.alpha_composite(canvas, gl)
 
     fg = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     df = ImageDraw.Draw(fg)
-    draw_spaced_text(df, line1, font, cw // 2, 115, fill, tracking=6)
-    draw_spaced_text(df, line2, font, cw // 2, 203, fill, tracking=6)
+    draw_spaced_text(df, line1, font, cw // 2, 131, fill, tracking=5)
+    draw_spaced_text(df, line2, font, cw // 2, 235, fill, tracking=5)
     canvas = Image.alpha_composite(canvas, fg)
 
     out = np.array(canvas, dtype=np.uint8)
@@ -204,41 +206,41 @@ def make_vertical_lyric_plate(line1: str, line2: str, style: str) -> tuple[np.nd
 
 def make_vertical_newyear_card() -> tuple[np.ndarray, np.ndarray]:
     """
-    Pre-render grand 9:16 vertical 2027 New Year Blessing Card (1080x900)
-    with zero-edge radial indigo-warm halo and majestic Noto Serif CJK TC typography.
+    Pre-render grand 9:16 vertical 2027 New Year Blessing Card (1080x1020, +20% enlarged)
+    signed by '天合/天儀 大事紀 謹賀'.
     """
-    cw, ch = W, 900
+    cw, ch = W, 1020
     yy = np.linspace(-1.0, 1.0, ch, dtype=np.float32)[:, None]
     xx = np.linspace(-1.0, 1.0, cw, dtype=np.float32)[None, :]
-    r = np.sqrt((xx / 0.88) ** 2 + (yy / 0.84) ** 2)
+    r = np.sqrt((xx / 0.90) ** 2 + (yy / 0.86) ** 2)
     ha = np.clip(1.0 - r, 0.0, 1.0)
-    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.35 * 0.58
+    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.35 * 0.60
     arr = np.zeros((ch, cw, 4), dtype=np.uint8)
     arr[:, :, :3] = (10, 14, 26)
     arr[:, :, 3] = np.round(ha * 255.0).astype(np.uint8)
     canvas = Image.fromarray(arr, mode="RGBA")
 
-    f_year = ImageFont.truetype(FONT_BOLD, 128, index=FONT_TC_INDEX)
-    f_h1 = ImageFont.truetype(FONT_BOLD, 74, index=FONT_TC_INDEX)
-    f_b1 = ImageFont.truetype(FONT_BOLD, 56, index=FONT_TC_INDEX)
-    f_b2 = ImageFont.truetype(FONT_BOLD, 78, index=FONT_TC_INDEX)
-    f_ft = ImageFont.truetype(FONT_REGULAR, 30, index=FONT_TC_INDEX)
+    f_year = ImageFont.truetype(FONT_BOLD, 154, index=FONT_TC_INDEX)
+    f_h1 = ImageFont.truetype(FONT_BOLD, 88, index=FONT_TC_INDEX)
+    f_b1 = ImageFont.truetype(FONT_BOLD, 68, index=FONT_TC_INDEX)
+    f_b2 = ImageFont.truetype(FONT_BOLD, 94, index=FONT_TC_INDEX)
+    f_ft = ImageFont.truetype(FONT_BOLD, 38, index=FONT_TC_INDEX)
 
     y_year = 215
-    y_h1 = 345
-    y_line = 428
-    y_b1 = 508
-    y_b2 = 608
-    y_ft = 716
+    y_h1 = 368
+    y_line = 462
+    y_b1 = 554
+    y_b2 = 676
+    y_ft = 812
 
     # Deep drop shadow
     sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     ds = ImageDraw.Draw(sh)
     draw_spaced_text(ds, "2027", f_year, cw // 2, y_year + 5, (6, 8, 16, 245), tracking=14)
-    draw_spaced_text(ds, "新年新氣象", f_h1, cw // 2, y_h1 + 4, (6, 8, 16, 240), tracking=12)
-    draw_spaced_text(ds, "祝各位前賢", f_b1, cw // 2, y_b1 + 3, (6, 8, 16, 235), tracking=10)
-    draw_spaced_text(ds, "聖凡如意", f_b2, cw // 2, y_b2 + 4, (6, 8, 16, 245), tracking=16)
-    draw_spaced_text(ds, "《方寸之間 自有光明》謹賀", f_ft, cw // 2, y_ft + 2, (6, 8, 16, 225), tracking=4)
+    draw_spaced_text(ds, "新年新氣象", f_h1, cw // 2, y_h1 + 4, (6, 8, 16, 240), tracking=10)
+    draw_spaced_text(ds, "祝各位前賢", f_b1, cw // 2, y_b1 + 3, (6, 8, 16, 238), tracking=9)
+    draw_spaced_text(ds, "聖凡如意", f_b2, cw // 2, y_b2 + 4, (6, 8, 16, 245), tracking=14)
+    draw_spaced_text(ds, "天合/天儀 大事紀 謹賀", f_ft, cw // 2, y_ft + 3, (6, 8, 16, 235), tracking=4)
     sh = sh.filter(ImageFilter.GaussianBlur(radius=10))
     canvas = Image.alpha_composite(canvas, sh)
 
@@ -246,17 +248,17 @@ def make_vertical_newyear_card() -> tuple[np.ndarray, np.ndarray]:
     gl = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dg = ImageDraw.Draw(gl)
     draw_spaced_text(dg, "2027", f_year, cw // 2, y_year, (255, 198, 86, 155), tracking=14)
-    draw_spaced_text(dg, "新年新氣象", f_h1, cw // 2, y_h1, (255, 204, 100, 125), tracking=12)
-    draw_spaced_text(dg, "聖凡如意", f_b2, cw // 2, y_b2, (255, 200, 94, 135), tracking=16)
+    draw_spaced_text(dg, "新年新氣象", f_h1, cw // 2, y_h1, (255, 204, 100, 125), tracking=10)
+    draw_spaced_text(dg, "聖凡如意", f_b2, cw // 2, y_b2, (255, 200, 94, 135), tracking=14)
     gl = gl.filter(ImageFilter.GaussianBlur(radius=14))
     canvas = Image.alpha_composite(canvas, gl)
 
     # Tapered gold ornament rule
     rule = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     dr = ImageDraw.Draw(rule)
-    rh = 240
+    rh = 270
     for dx in range(-rh, rh + 1):
-        a = int(235 * ((1.0 - abs(dx) / rh) ** 1.3))
+        a = int(238 * ((1.0 - abs(dx) / rh) ** 1.3))
         dr.line([(cw // 2 + dx, y_line), (cw // 2 + dx, y_line + 2)], fill=(254, 224, 150, a))
     dr.polygon([
         (cw // 2, y_line - 6), (cw // 2 + 8, y_line + 1),
@@ -268,10 +270,143 @@ def make_vertical_newyear_card() -> tuple[np.ndarray, np.ndarray]:
     fg = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     df = ImageDraw.Draw(fg)
     draw_spaced_text(df, "2027", f_year, cw // 2, y_year, (255, 236, 178, 255), tracking=14)
-    draw_spaced_text(df, "新年新氣象", f_h1, cw // 2, y_h1, (255, 248, 224, 255), tracking=12)
-    draw_spaced_text(df, "祝各位前賢", f_b1, cw // 2, y_b1, (252, 248, 238, 252), tracking=10)
-    draw_spaced_text(df, "聖凡如意", f_b2, cw // 2, y_b2, (255, 242, 198, 255), tracking=16)
-    draw_spaced_text(df, "《方寸之間 自有光明》謹賀", f_ft, cw // 2, y_ft, (242, 228, 196, 232), tracking=4)
+    draw_spaced_text(df, "新年新氣象", f_h1, cw // 2, y_h1, (255, 248, 224, 255), tracking=10)
+    draw_spaced_text(df, "祝各位前賢", f_b1, cw // 2, y_b1, (252, 248, 238, 252), tracking=9)
+    draw_spaced_text(df, "聖凡如意", f_b2, cw // 2, y_b2, (255, 242, 198, 255), tracking=14)
+    draw_spaced_text(df, "天合/天儀 大事紀 謹賀", f_ft, cw // 2, y_ft, (248, 234, 200, 248), tracking=4)
+    canvas = Image.alpha_composite(canvas, fg)
+
+    out = np.array(canvas, dtype=np.uint8)
+    return out[:, :, :3], out[:, :, 3:4].astype(np.float32) / 255.0
+
+
+def make_premiere_teaser_card() -> tuple[np.ndarray, np.ndarray]:
+    """
+    Pre-render the 11:30 MV Premiere Teaser Card (1080x1240, +20% enlarged text) featuring:
+    - '✦ 完整版 MV 首播預告 ✦' golden badge
+    - Rounded miniature 16:9 MV thumbnail with gold frame & translucent play icon
+    - '《方寸之間 自有光明》' + '今晚 11:30 溫馨首播'
+    - Actionable Shorts CTA guiding viewers to the Related Video button below
+    """
+    cw, ch = W, 1240
+    yy = np.linspace(-1.0, 1.0, ch, dtype=np.float32)[:, None]
+    xx = np.linspace(-1.0, 1.0, cw, dtype=np.float32)[None, :]
+    r = np.sqrt((xx / 0.94) ** 2 + (yy / 0.90) ** 2)
+    ha = np.clip(1.0 - r, 0.0, 1.0)
+    ha = (ha * ha * (3.0 - 2.0 * ha)) ** 1.3 * 0.70
+    arr = np.zeros((ch, cw, 4), dtype=np.uint8)
+    arr[:, :, :3] = (10, 14, 26)
+    arr[:, :, 3] = np.round(ha * 255.0).astype(np.uint8)
+    canvas = Image.fromarray(arr, mode="RGBA")
+
+    f_badge = ImageFont.truetype(FONT_BOLD, 41, index=FONT_TC_INDEX)
+    f_title = ImageFont.truetype(FONT_BOLD, 67, index=FONT_TC_INDEX)
+    f_time = ImageFont.truetype(FONT_BOLD, 78, index=FONT_TC_INDEX)
+    f_cta1 = ImageFont.truetype(FONT_BOLD, 44, index=FONT_TC_INDEX)
+    f_cta2 = ImageFont.truetype(FONT_REGULAR, 36, index=FONT_TC_INDEX)
+
+    # 1. Top golden pill badge (widened cleanly for 41px text + vector gold diamond ornaments)
+    pill_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dp = ImageDraw.Draw(pill_layer)
+    dp.rounded_rectangle((220, 96, cw - 220, 174), radius=39,
+                         fill=(32, 26, 18, 185), outline=(248, 214, 138, 230), width=2)
+    for dcx in (272, cw - 272):
+        dp.polygon([
+            (dcx, 125), (dcx + 10, 135),
+            (dcx, 145), (dcx - 10, 135),
+        ], fill=(255, 230, 162, 248))
+    canvas = Image.alpha_composite(canvas, pill_layer)
+
+    # 2. Miniature 16:9 MV thumbnail card (752 x 423) with golden glow border & play icon
+    tw, th = 752, 423
+    tx0 = (cw - tw) // 2
+    ty0 = 208
+    thumb_path = ROOT / "mv_assets" / "youtube_thumbnail_2027.jpg"
+    thumb = Image.open(thumb_path).convert("RGBA").resize((tw, th), Image.Resampling.LANCZOS)
+
+    tglow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dtg = ImageDraw.Draw(tglow)
+    dtg.rounded_rectangle((tx0 - 6, ty0 - 6, tx0 + tw + 6, ty0 + th + 6), radius=26, fill=(255, 212, 120, 125))
+    tglow = tglow.filter(ImageFilter.GaussianBlur(radius=18))
+    canvas = Image.alpha_composite(canvas, tglow)
+
+    mask = Image.new("L", (tw, th), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, th - 1), radius=22, fill=255)
+    t_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    t_layer.paste(thumb, (tx0, ty0), mask)
+    dtf = ImageDraw.Draw(t_layer)
+    dtf.rounded_rectangle((tx0, ty0, tx0 + tw - 1, ty0 + th - 1), radius=22,
+                          outline=(252, 224, 152, 235), width=3)
+    pcx, pcy = tx0 + tw - 62, ty0 + th - 54
+    dtf.ellipse((pcx - 34, pcy - 34, pcx + 34, pcy + 34),
+                fill=(18, 16, 20, 175), outline=(255, 232, 172, 235), width=2)
+    dtf.polygon([(pcx - 10, pcy - 14), (pcx - 10, pcy + 14), (pcx + 15, pcy)],
+                fill=(255, 246, 218, 250))
+    canvas = Image.alpha_composite(canvas, t_layer)
+
+    y_badge = 135
+    y_title = 708
+    y_time = 816
+    y_line = 894
+    y_cta1 = 968
+    y_cta2 = 1040
+
+    sh = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    ds = ImageDraw.Draw(sh)
+    draw_spaced_text(ds, "完整版 MV 首播預告", f_badge, cw // 2, y_badge + 2, (6, 8, 16, 230), tracking=5)
+    draw_spaced_text(ds, "《方寸之間 自有光明》", f_title, cw // 2, y_title + 4, (6, 8, 16, 240), tracking=3)
+    draw_spaced_text(ds, "今晚 11:30 溫馨首播", f_time, cw // 2, y_time + 4, (6, 8, 16, 245), tracking=4)
+    draw_spaced_text(ds, "點擊下方「相關影片」預約首播", f_cta1, cw // 2, y_cta1 + 3, (6, 8, 16, 242), tracking=2)
+    draw_spaced_text(ds, "與您一同點亮 2027 的第一道光", f_cta2, cw // 2, y_cta2 + 2, (6, 8, 16, 235), tracking=3)
+    sh = sh.filter(ImageFilter.GaussianBlur(radius=9))
+    canvas = Image.alpha_composite(canvas, sh)
+
+    gl = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(gl)
+    draw_spaced_text(dg, "今晚 11:30 溫馨首播", f_time, cw // 2, y_time, (255, 196, 82, 150), tracking=4)
+    gl = gl.filter(ImageFilter.GaussianBlur(radius=13))
+    canvas = Image.alpha_composite(canvas, gl)
+
+    rule = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(rule)
+    rh = 275
+    for dx in range(-rh, rh + 1):
+        a = int(230 * ((1.0 - abs(dx) / rh) ** 1.35))
+        dr.line([(cw // 2 + dx, y_line), (cw // 2 + dx, y_line + 2)], fill=(252, 222, 150, a))
+    dr.polygon([
+        (cw // 2, y_line - 6), (cw // 2 + 8, y_line + 1),
+        (cw // 2, y_line + 8), (cw // 2 - 8, y_line + 1),
+    ], fill=(255, 238, 184, 245))
+    canvas = Image.alpha_composite(canvas, rule)
+
+    fg = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    df = ImageDraw.Draw(fg)
+    draw_spaced_text(df, "完整版 MV 首播預告", f_badge, cw // 2, y_badge, (255, 234, 178, 252), tracking=5)
+    draw_spaced_text(df, "《方寸之間 自有光明》", f_title, cw // 2, y_title, (255, 251, 242, 255), tracking=3)
+    draw_spaced_text(df, "今晚 11:30 溫馨首播", f_time, cw // 2, y_time, (255, 234, 168, 255), tracking=4)
+    draw_spaced_text(df, "點擊下方「相關影片」預約首播", f_cta1, cw // 2, y_cta1, (255, 246, 222, 255), tracking=2)
+    draw_spaced_text(df, "與您一同點亮 2027 的第一道光", f_cta2, cw // 2, y_cta2, (242, 232, 210, 245), tracking=3)
+    canvas = Image.alpha_composite(canvas, fg)
+
+    out = np.array(canvas, dtype=np.uint8)
+    return out[:, :, :3], out[:, :, 3:4].astype(np.float32) / 255.0
+
+
+def make_down_arrow_plate() -> tuple[np.ndarray, np.ndarray]:
+    """Delicate golden double-chevron arrow guiding eyes toward YouTube Shorts Related Video link."""
+    cw, ch = 120, 90
+    canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(glow)
+    for dy_off in (20, 44):
+        dg.line([(36, dy_off), (60, dy_off + 20), (84, dy_off)], fill=(255, 210, 110, 180), width=7, joint="curve")
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=6))
+    canvas = Image.alpha_composite(canvas, glow)
+
+    fg = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    df = ImageDraw.Draw(fg)
+    df.line([(36, 20), (60, 40), (84, 20)], fill=(255, 238, 184, 210), width=4, joint="curve")
+    df.line([(36, 44), (60, 64), (84, 44)], fill=(255, 248, 220, 255), width=5, joint="curve")
     canvas = Image.alpha_composite(canvas, fg)
 
     out = np.array(canvas, dtype=np.uint8)
@@ -582,6 +717,8 @@ def render_chunk(args):
     top_header = make_top_header()
     lyric_plates = [(t0, t1, *make_vertical_lyric_plate(l1, l2, st)) for t0, t1, l1, l2, st in LYRICS]
     ny_card = make_vertical_newyear_card()
+    teaser_card = make_premiere_teaser_card()
+    down_arrow = make_down_arrow_plate()
 
     vignette_u16 = build_vignette_u16()
     sprites = build_dust_sprites()
@@ -650,7 +787,7 @@ def render_chunk(args):
 
         frame = ((frame.astype(np.uint16) * vignette_u16) >> 8).astype(np.uint8)
 
-        # Soaring vertical fireworks during New Year finale (28.0s -> 40.0s)
+        # Soaring vertical fireworks during New Year finale & teaser (28.0s -> 46.5s)
         if t >= 28.0:
             render_fireworks(frame, t, fw_bursts, fw_sprites)
 
@@ -662,7 +799,7 @@ def render_chunk(args):
                 op = smoothstep((28.6 - t) / 1.4)
             else:
                 op = 1.0
-            overlay_plate(frame, top_header[0], top_header[1], 0, 150, op)
+            overlay_plate(frame, top_header[0], top_header[1], 0, 132, op)
 
         # 2-line centered vertical lyrics safely above Shorts bottom UI zone
         fade_s = 0.50
@@ -675,20 +812,35 @@ def render_chunk(args):
                     op, dy = smoothstep((t1 - t) / fade_s), 0
                 else:
                     op, dy = 1.0, 0
-                overlay_plate(frame, rgb, alpha, 0, 1105 + dy, op)
+                overlay_plate(frame, rgb, alpha, 0, 1065 + dy, op)
 
-        # Grand 2027 New Year Blessing Card (29.5s -> 39.2s)
-        if 29.5 <= t <= 39.2:
-            if t < 31.4:
-                u = smoothstep((t - 29.5) / 1.9)
+        # Grand 2027 New Year Blessing Card (29.4s -> 38.6s)
+        if 29.4 <= t <= 38.6:
+            if t < 31.2:
+                u = smoothstep((t - 29.4) / 1.8)
                 op, dy = u, int(round((1.0 - u) * 20.0))
-            elif t > 37.8:
-                op, dy = smoothstep((39.2 - t) / 1.4), 0
+            elif t > 37.2:
+                op, dy = smoothstep((38.6 - t) / 1.4), 0
             else:
                 op, dy = 1.0, 0
-            overlay_plate(frame, ny_card[0], ny_card[1], 0, 565 + dy, op)
+            overlay_plate(frame, ny_card[0], ny_card[1], 0, 505 + dy, op)
 
-        # Global opening fade-in (0.0 -> 1.0s) & ending fade-out (37.8 -> 40.0s)
+        # Tonight 11:30 MV Premiere Teaser Card (38.4s -> 46.0s)
+        if 38.4 <= t <= 46.0:
+            if t < 39.8:
+                u = smoothstep((t - 38.4) / 1.4)
+                op, dy = u, int(round((1.0 - u) * 24.0))
+            elif t > 44.6:
+                op, dy = smoothstep((46.0 - t) / 1.4), 0
+            else:
+                op, dy = 1.0, 0
+            overlay_plate(frame, teaser_card[0], teaser_card[1], 0, 285 + dy, op)
+            # Gentle pulsing downward guide arrow toward YouTube Shorts Related Video link
+            bounce = int(round(math.sin((t - 38.4) * 4.2) * 10.0))
+            pulse_op = op * (0.65 + 0.35 * math.sin((t - 38.4) * 4.2))
+            overlay_plate(frame, down_arrow[0], down_arrow[1], (W - 120) // 2, 1380 + dy + bounce, pulse_op)
+
+        # Global opening fade-in (0.0 -> 1.0s) & ending fade-out (44.3 -> 46.5s)
         gf = 1.0
         if t < 1.0:
             gf = smoothstep(t / 1.0)
